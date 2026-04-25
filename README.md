@@ -1,8 +1,12 @@
 # DfE Teacher Workforce Modelling — NIoT briefing
 
+> **Note.** This is a personal piece of analysis. It does not represent
+> the position of the National Institute of Teaching or any other
+> organisation. All views, errors and interpretations are my own.
+
 A short analysis of the 2026/27 DfE PGITT trainee need cuts and the
 2024/25 School Workforce Census, looking at supply through a deprivation
-lens for the National Institute of Teaching.
+lens.
 
 **Briefing (HTML):** [`docs/index.html`](docs/index.html) — once GitHub
 Pages is enabled, this will be served at the repo's Pages URL.

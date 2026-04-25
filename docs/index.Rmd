@@ -23,6 +23,10 @@ knitr::opts_chunk$set(
 library(knitr)
 ```
 
+> **Note.** This is a personal piece of analysis. It does not represent
+> the position of the National Institute of Teaching or any other
+> organisation. All views, errors and interpretations are my own.
+
 # In brief
 
 - DfE has cut its 2026/27 postgraduate ITT (PGITT) "need" figure by **23%** versus last year, with the largest cuts in **Music (−54%), Physics (−43%) and RE (−42%)**.
