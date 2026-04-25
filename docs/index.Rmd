@@ -1,6 +1,6 @@
 ---
-title: "Teacher need, cold spots and the 2026/27 PGITT cuts"
-subtitle: "A briefing for the NIoT Executive"
+title: "Teacher need, deprivation and the 2026/27 PGITT cuts"
+subtitle: "A briefing on how the latest DfE figures look from a deprivation lens"
 author: "Calum Davey"
 date: "April 2026"
 output:
@@ -30,34 +30,11 @@ library(knitr)
 # In brief
 
 - DfE has cut its 2026/27 postgraduate ITT (PGITT) "need" figure by **23%** versus last year, with the largest cuts in **Music (−54%), Physics (−43%) and RE (−42%)**.
-- The cuts assume continued retention improvement and reflect falling pupil rolls in primary. They do **not** reflect any easing of the underlying staffing pressure on schools serving deprived communities.
-- Our analysis of the 2024/25 School Workforce Census shows a clear deprivation gradient: schools in the most deprived 20% of LSOAs are **~1.5–1.9× more likely** to have unfilled or temporarily-filled posts than schools in the least deprived 20%, in both primary and secondary.
-- Headcount looks fine — pupil-to-teacher ratios are flat across deprivation deciles. The supply problem in cold-spot schools shows up as *instability* (more vacancies on census day, more reliance on temporary fills), not under-staffing.
-- The implication for NIoT: the PGITT cuts may be defensible nationally but they do not address the cold-spot problem. There is a continuing case for targeted recruitment, retention and supply work in the most deprived areas, particularly in secondary.
-
-# Cold spots: where they are
-
-A school is a **cold spot** if it sits in **IMD decile 1 or 2** (the most deprived 20% of LSOAs), based on the LSOA of the school's postcode. This puts the focus on schools serving deprived communities — the population NIoT exists to serve.
-
-After joining DfE's school register (GIAS) to IMD 2019:
-
-- **20,097** open state-funded mainstream schools in England
-- **3,606 (18.8%)** are cold-spot schools
-- Concentration is heavy in a small number of LAs:
-
-```{r top10, echo=FALSE}
-la <- read.csv("../outputs/cold_spot_summary_by_la.csv")
-la_top <- head(la[order(-la$pct_cold_spot), ], 10)
-la_top <- data.frame(
-  `Local Authority`   = la_top$la_name,
-  Region              = la_top$region,
-  `Schools`           = la_top$n_schools,
-  `Cold-spot schools` = la_top$n_cold_spot,
-  `% cold spot`       = round(la_top$pct_cold_spot, 1),
-  check.names = FALSE
-)
-kable(la_top)
-```
+- The primary cut is largely demographic — falling rolls following the post-2012 birth-rate decline. The secondary cut is the more interesting one, and rests on assumed continued retention improvement.
+- Across all measures we can construct from the 2024/25 School Workforce Census, schools serving the most deprived pupils show **worse staffing stability** than schools serving the least deprived: more vacancies, more reliance on temporarily-filled posts, more teachers without QTS, and (in primary) more teachers leaving the state-funded system.
+- The gap is larger on **pupil-intake deprivation** (school %FSM) than on **school-location deprivation** (LSOA-IMD). On %FSM the secondary vacancy rate in the highest-deprivation quintile is **2.5×** that in the lowest. This matters: it suggests the problem follows the *pupils*, not the school's neighbourhood.
+- Vacancy data substantially understates shortage in subjects like **Physics (only 72% of hours taught by a specialist)** and **RE (72%)**. Schools mask supply gaps by deploying non-specialists rather than carrying vacancies — so reported vacancy rates of 0.3 per 1,000 are misleading.
+- The implication: the PGITT cuts may be defensible at national aggregate, but they don't address the deprivation gradient or the subject-specialism gap. There is a continuing case for targeted recruitment and retention work in the most deprived secondary schools, particularly in shortage subjects.
 
 # What DfE is now saying about teacher need
 
@@ -82,11 +59,20 @@ The biggest year-on-year cuts at subject level are concentrated in subjects that
 include_graphics("../outputs/fig_pgitt_pct_change.png")
 ```
 
-DfE's framing has shifted from fixed "targets" to modelled "need" figures providers can use but are not obliged to hit. The underlying numbers, however, form a continuous and directly comparable series — the framing change is largely about what providers are accountable for, not about how the model works.
+DfE's framing has shifted from fixed "targets" to modelled "need" figures. The underlying numbers are a continuous and directly comparable series — the framing change is about provider accountability, not the model.
 
-# What the School Workforce Census shows
+**Two things to keep separate when reading these numbers.** First, the primary cut (−28%) is largely *demographic*: the post-2012 fall in birth rate is now feeding through into reception and primary rolls. It is not, in itself, a story about supply. Second, the secondary cut is more interesting: it depends on retention improvements continuing. If retention reverts to recent norms, the 2026/27 figure understates need.
 
-We took the 2024/25 SWC at school level, joined it to the cold-spot classifier, and compared schools in IMD decile 1–2 to those in IMD decile 9–10.
+# What the 2024/25 SWC shows about supply in deprived schools
+
+We took the 2024/25 SWC at school level and compared schools by **two** deprivation measures:
+
+- **School-location IMD** — the IMD 2019 decile of the LSOA the school sits in.
+- **School %FSM intake** — the share of pupils on roll eligible for free school meals (a closer proxy for the deprivation of the pupils being served).
+
+Both tell the same broad story; the FSM measure tells it more sharply.
+
+## By school-location IMD
 
 ```{r need-tbl}
 nd <- read.csv("../outputs/need_by_decile.csv", check.names = FALSE)
@@ -98,6 +84,7 @@ nd_show <- data.frame(
   `Mean vacancy rate`  = round(nd$mean_vacancy_rate, 2),
   `% with temp-filled` = round(nd$pct_with_tempfilled, 1),
   `% left system`      = round(nd$mean_pct_left_system, 2),
+  `% with QTS`         = round(nd$mean_pct_qts, 1),
   `Pupil:teacher`      = round(nd$mean_ptr_qualified, 1),
   check.names = FALSE
 )
@@ -108,63 +95,103 @@ kable(nd_show)
 include_graphics("../outputs/fig_need_vacancy_by_decile.png")
 ```
 
-```{r leaver-chart, fig.cap="Mean % of teachers leaving the state-funded system, 2023/24."}
+```{r qts-chart, fig.cap="% of teachers holding QTS by IMD decile, 2024/25. Y-axis truncated."}
+include_graphics("../outputs/fig_need_qts_by_decile.png")
+```
+
+```{r leaver-chart, fig.cap="Mean % of teachers leaving the state-funded system, 2023/24 (latest school-level release)."}
 include_graphics("../outputs/fig_need_leavers_by_decile.png")
 ```
 
-Three points stand out:
+## By school %FSM intake (cross-check)
 
-1. **The deprivation gradient is monotonic across all ten deciles** — the cold-spot effect is not just a tail-end phenomenon at decile 1.
-2. **The gap is in stability, not headcount.** Pupil-to-teacher ratio is essentially flat across deciles. Schools in deprived areas are filling posts, but doing so less securely — more vacancies on census day, more reliance on temporary fills, and (in primary) higher exit rates from the state-funded system.
-3. **Subject vacancy rates look low even for the shortage subjects.** Physics shows a vacancy rate of just 0.3 per 1,000, despite being one of the headline shortage subjects in the PGITT debate. The most plausible explanation is that schools are masking under-supply by using non-specialists rather than carrying vacancies — a pattern worth quantifying with the specialist-teaching data in a follow-up.
+```{r fsm-tbl}
+ndf <- read.csv("../outputs/need_by_fsm.csv", check.names = FALSE)
+ndf <- ndf[order(ndf$phase, ndf$fsm_group), ]
+ndf_show <- data.frame(
+  Phase   = ndf$phase,
+  Quintile = ndf$fsm_group,
+  Schools = ndf$n_schools,
+  `% with vacancy`     = round(ndf$pct_with_vacancy, 1),
+  `Mean vacancy rate`  = round(ndf$mean_vacancy_rate, 2),
+  `% with temp-filled` = round(ndf$pct_with_tempfilled, 1),
+  `% with QTS`         = round(ndf$mean_pct_qts, 1),
+  check.names = FALSE
+)
+kable(ndf_show)
+```
+
+```{r fsm-chart, fig.cap="Vacancy rate by school %FSM quintile (intake-based deprivation), 2024/25."}
+include_graphics("../outputs/fig_need_vacancy_by_fsm.png")
+```
+
+The intake-based measure shows a **bigger** gradient than the location-based one — particularly for secondary. On %FSM, secondary schools in the highest-deprivation quintile have a vacancy rate of 1.10 vs 0.27 in the lowest quintile (**a 4.1× gap**), versus 1.92× on the IMD measure. This is consistent with the obvious mechanism: the pressure follows the pupils, and the LSOA the school sits in is only a noisy proxy for who attends it.
+
+## A note on the leaver finding
+
+Secondary schools in the *least* deprived decile have a slightly higher rate of teachers leaving the state-funded system (6.0%) than those in the *most* deprived (5.6%). I would not put weight on this without a controlled comparison: leaver rates depend strongly on age and experience composition, and we cannot adjust for that with the public school-level data. It may be a genuine effect (e.g. private-sector pull in affluent areas) or it may be artefactual.
+
+# Vacancy data understates the shortage in shortage subjects
+
+The 2024/25 SWC reports the share of secondary teaching hours delivered by a specialist (a teacher with a relevant post-A-level qualification):
+
+```{r spec-chart, fig.cap="% of teaching hours by a specialist teacher, secondary, 2024/25 (national)."}
+include_graphics("../outputs/fig_specialist_teaching.png")
+```
+
+The picture is starkly different from headline vacancy rates. Physics has a vacancy rate of 0.3 per 1,000 — but **only 72% of Physics hours are taught by a specialist**. RE is similar (72%). General Combined Science is 89%. Even Mathematics is 87%.
+
+Headline vacancy data therefore substantially **understates the supply problem** in the very subjects where the PGITT need has been cut hardest. Schools fill the staffing rota — but increasingly with non-specialists. This is the relevant denominator for any "need" debate.
 
 # So what for NIoT?
 
-- The PGITT cuts may make sense at national aggregate level (falling primary rolls, improved retention) but they do **not** address the cold-spot supply problem visible in the SWC. NIoT has a continuing case for targeted recruitment in deprived areas.
-- Secondary cold-spot schools are the priority cell: 1 in 4 has at least one vacancy on census day, and nearly 1 in 4 is using a temporary fill. The deprivation gradient is steeper in secondary than in primary.
-- The shortage-subject narrative (Music, Physics, RE) needs to be matched against the cold-spot picture before NIoT commits to a subject-priority list. The specialist-teaching data may show that the deprivation gap in *who teaches Physics* is larger than the headline vacancy rate suggests.
+- **The PGITT cuts and the SWC tell different stories.** Aggregate need has fallen sharply, but supply pressure on schools serving deprived pupils has not eased — and the headline national vacancy figures hide non-specialist masking in shortage subjects. There is a continuing case for targeted work in the most deprived secondary schools and in shortage subjects (Physics, RE, MFL).
+- **Pupil-intake deprivation is the better lens than school-location deprivation.** Where decisions are about *which schools to prioritise*, the FSM intake measure is closer to what NIoT cares about than the LSOA-IMD measure used in this first analysis.
+- **The headline subjects to worry about are not the same on different measures.** PGITT cuts hit Music, Physics and RE hardest. Specialist-teaching gaps are deepest in MFL, RE and Physics. Vacancy rates are highest in Combined Science and Maths. A subject priority list for NIoT should make explicit which signal it is responding to.
 
-# Caveats
+# What this analysis can't tell us
 
-- IMD 2019 is the latest release; deprivation patterns may have moved since. Cross-checks with IDACI and school-level FSM6 are planned.
-- ~4% of schools could not be matched on the IMD join because GIAS uses 2021 LSOAs and IMD 2019 uses 2011 LSOAs. Fixable with a boundary lookup before publishing externally.
-- Vacancy and temp-fill data are November snapshots and capture the *post-by-post position* on a single day, not the difficulty of recruiting.
-- Turnover figures in this report are 2023/24 (the latest school-level release) rather than 2024/25.
+This is a deliberately limited piece of work. Several things would meaningfully change the picture if added:
+
+- **Recruitment-against-need.** The relevant question for the PGITT cuts is not "what does the new need figure say" but "what fill rate did we achieve last year, and what does the new figure imply for the gap". This needs the 2025/26 ITT Census recruitment numbers; not yet incorporated here.
+- **Recruitment cold spots vs deprivation.** This piece uses deprivation as the lens. The DfE / NFER concept of a *recruitment cold spot* is not the same — many recruitment cold spots are rural or coastal areas that are not in IMD decile 1–2. A complete picture would do both.
+- **Composition adjustment for leaver rates.** As above, the raw leaver finding is not robust without controlling for teacher age and experience.
+- **Subject specialism × deprivation.** The specialist-teaching data here is national only. Whether the masking effect is bigger in deprived schools — almost certainly yes — needs the school-level supplementary SWC files.
+- **The 2026/27 cut decomposed.** DfE publishes a "Calculation of drivers" workbook that decomposes the year-on-year change into demographic, retention, recruitment and other components. Adding this would let us say cleanly how much of the secondary cut is the retention assumption.
+- **Vacancy-data caveats.** Vacancy counts depend on schools choosing to report a post as vacant. NFER and others have noted that hard-to-fill posts sometimes disappear from establishment counts entirely. The vacancy gradient here is real but should not be over-interpreted in absolute terms.
+- **The IMD join.** ~4% of schools could not be matched because GIAS uses 2021 LSOAs and IMD 2019 uses 2011 LSOAs. Fixable with a boundary lookup before publishing externally.
+- **IMD vintage.** IMD 2019 is the most recent release; deprivation patterns may have shifted.
+
+The natural next step is the recruitment-ratio piece: pull the ITT Census, compute the historic fill rate by subject, and apply it to the 2026/27 need. That puts the policy debate on the right footing — current supply against required supply — rather than on the headline that need has fallen.
 
 # Methods
 
 ## Data sources
 
-- **PGITT need 2026/27** — DfE Explore Education Statistics. Includes `pgitt_need_202627_timeseries.csv` (national, by subject and phase, 2021/22–2026/27) and the calculation Excel workbook.
-- **School Workforce Census 2024** — DfE Explore Education Statistics. School-level files used: `vacancies_number_rate_sch_2010_2024.csv`, `teacher_turnover_2010_2024_sch.csv` (2023/24 latest), `workforce_ptrs_2010_2024_sch.csv`, plus national `vacancies_secondary_classroom_teachers_subjects_nat_2010_2024.csv`.
-- **Get Information About Schools (GIAS)** — daily extract from the DfE register. Includes URN, postcode and LSOA codes.
-- **English Indices of Deprivation 2019** — MHCLG, File 7 (LSOA-level scores, ranks and deciles for IMD and supplementary indices including IDACI).
+- **PGITT need 2026/27** — DfE Explore Education Statistics. National time series 2021/22–2026/27 by subject and phase.
+- **School Workforce Census 2024** — DfE EES. School-level files used: vacancies, turnover (latest 2023/24), pupil-teacher ratios, full-FTE workforce file (for QTS share). Also national specialist-teaching subject series.
+- **Get Information About Schools (GIAS)** — daily DfE register; provides URN, postcode and LSOA codes.
+- **English Indices of Deprivation 2019** — MHCLG File 7 (LSOA-level scores, ranks and deciles).
+
+## Definitions
+
+- **School-location deprivation:** IMD 2019 decile of the LSOA the school sits in.
+- **Intake-based deprivation:** quintile of school %FSM (from GIAS), constructed within this analysis.
+- **Cold-spot terminology:** I have moved away from "cold spot" in this version. The phrase has a specific meaning in the recruitment-policy literature (areas where schools struggle to recruit) which overlaps with but is not the same as deprivation.
 
 ## Processing
 
-1. **Cold-spot classifier.** Filter GIAS to open state-funded mainstream primary and secondary schools in England (Academies, LA-maintained, Free Schools; Primary, Secondary, Middle, All-through). Join to IMD 2019 by LSOA code. Flag cold-spot = IMD decile 1 or 2.
-2. **PGITT trends.** Pivot the timeseries CSV to subject × year wide form; compute year-on-year and 5-year changes.
-3. **SWC need indicators.** Filter school-level files to 2024/25 (turnover to 2023/24). Join on URN. Group by phase × IMD decile and summarise:
-   - % schools with at least one vacancy
-   - mean vacancy rate per 1,000 teachers in service
-   - % schools with at least one temporarily-filled post
-   - mean temporarily-filled rate
-   - mean % of teachers leaving the state-funded system
-   - mean pupil-to-qualified-teacher ratio
+1. Filter GIAS to open state-funded mainstream primary and secondary schools in England (Academies, LA-maintained, Free Schools).
+2. Join to IMD 2019 by LSOA code; flag IMD decile.
+3. Construct school %FSM quintiles within this set.
+4. Filter SWC school-level files to 2024/25 (turnover to 2023/24); join on URN.
+5. Group by phase × deprivation measure and summarise vacancies, temp-fills, leavers, QTS share, pupil-teacher ratio.
 
-Vacancy and temp-filled rates are winsorised at 200 per 1,000 to dampen extreme outliers (a small number of nursery / very small schools with denominators close to zero).
+Vacancy and temp-filled rates are winsorised at 200 per 1,000 to dampen extreme outliers from very small schools.
 
 ## Reproducibility
 
-All scripts and outputs are in this repository. To re-run, open the project root and execute, in order:
-
-```r
-source("scripts/01_build_cold_spot_classifier.R")
-source("scripts/02_pgitt_year_on_year.R")
-source("scripts/03_swc_need_indicators.R")
-```
-
-The raw DfE / IMD / GIAS files are not committed (large, freely available); see the README for download URLs.
+All scripts and outputs are in [the GitHub repository](https://github.com/calumdavey/dfe-teacher-workforce-modelling). To re-run, place the source files in `data/raw/` and execute the scripts in order.
 
 ---
 
