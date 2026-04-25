@@ -1,0 +1,19 @@
+# Raw and processed data are not committed (large, freely downloadable)
+data/raw/
+data/processed/
+
+# R session files
+.Rhistory
+.Rapp.history
+.RData
+.Ruserdata
+.Rproj.user/
+*.Rproj
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Rmarkdown intermediates
+docs/index_files/
+docs/*_cache/

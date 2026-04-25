@@ -1,0 +1,37 @@
+time_period,time_identifier,geographic_level,country_code,country_name,vacancy_subject,vacancies,vacancy_rate
+202425,Academic year,National,E92000001,England,Art & Design,80,0.7
+202425,Academic year,National,E92000001,England,Biology,12,0.2
+202425,Academic year,National,E92000001,England,Business Studies,78,1
+202425,Academic year,National,E92000001,England,Careers and Key Skills,1,0
+202425,Academic year,National,E92000001,England,Chemistry,17,0.3
+202425,Academic year,National,E92000001,England,Combined Arts / Humanities / Social Studies,2,1.1
+202425,Academic year,National,E92000001,England,Computing,63,0.8
+202425,Academic year,National,E92000001,England,Design and Technology - Electronics/Systems and Control,3,1.1
+202425,Academic year,National,E92000001,England,Design and Technology - Food Technology,44,1.2
+202425,Academic year,National,E92000001,England,Design and Technology - Graphics,2,0.2
+202425,Academic year,National,E92000001,England,Design and Technology - Resistant Materials,11,1
+202425,Academic year,National,E92000001,England,Design and Technology - Textiles,3,0.2
+202425,Academic year,National,E92000001,England,Drama,40,0.5
+202425,Academic year,National,E92000001,England,Engineering,5,0.3
+202425,Academic year,National,E92000001,England,English,323,0.9
+202425,Academic year,National,E92000001,England,French,63,0.6
+202425,Academic year,National,E92000001,England,General Studies,1,0.1
+202425,Academic year,National,E92000001,England,General/Combined Science,441,1.3
+202425,Academic year,National,E92000001,England,Geography,120,0.8
+202425,Academic year,National,E92000001,England,German,2,0.1
+202425,Academic year,National,E92000001,England,History,50,0.3
+202425,Academic year,National,E92000001,England,ICT,55,1.1
+202425,Academic year,National,E92000001,England,Mathematics,398,1.2
+202425,Academic year,National,E92000001,England,Media Studies,3,0.1
+202425,Academic year,National,E92000001,England,Music,61,0.9
+202425,Academic year,National,E92000001,England,Other Humanities,27,1.1
+202425,Academic year,National,E92000001,England,Other Modern Foreign Language,61,3.2
+202425,Academic year,National,E92000001,England,Other science,4,0.2
+202425,Academic year,National,E92000001,England,Other Social Studies,31,0.3
+202425,Academic year,National,E92000001,England,Other/Combined Technology,104,0.8
+202425,Academic year,National,E92000001,England,Other/Not known,245,x
+202425,Academic year,National,E92000001,England,PE/Sports,101,0.5
+202425,Academic year,National,E92000001,England,Physics,16,0.3
+202425,Academic year,National,E92000001,England,PSHE,15,0
+202425,Academic year,National,E92000001,England,Religious Education,88,0.6
+202425,Academic year,National,E92000001,England,Spanish,40,0.4
